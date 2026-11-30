@@ -24,9 +24,17 @@ describe("isPublicPath", () => {
     "/clientes",
     "/produtos",
     "/configuracoes",
+    "/api",
   ])("protege %s", (path) => {
     expect(isPublicPath(path)).toBe(false);
   });
+
+  it.each(["/api/v1", "/api/v1/me", "/api/v1/invoices/12", "/api/v1/nfse/3/xml"])(
+    "libera %s sem cookie (Bearer na API)",
+    (path) => {
+      expect(isPublicPath(path)).toBe(true);
+    },
+  );
 
   it("não confunde prefixo parecido com rota de blog", () => {
     expect(isPublicPath("/blogx")).toBe(false);

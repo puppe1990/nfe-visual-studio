@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 
 
+import * as apiTokens from "../domain/api-tokens";
 import * as certificates from "../domain/certificates";
 import * as companies from "../domain/companies";
 import * as customers from "../domain/customers";
@@ -380,3 +381,33 @@ export const importHistoricServiceInvoicesFn = createServerFn({
   if (error || !company) return error!;
   return serviceInvoices.importHistoricServiceInvoices(db, company.id);
 });
+
+// —— API tokens (cookie session only) ——
+
+export const listApiTokensFn = createServerFn({ method: "GET" }).handler(
+  async () => {
+    const { db, company, user, error } = await workspace();
+    if (error || !company || !user) return error!;
+    return apiTokens.listApiTokens(db, user.id, company.id);
+  },
+);
+
+export const createApiTokenFn = createServerFn({ method: "POST" })
+  .validator((data: { label?: string }) => data)
+  .handler(async ({ data }) => {
+    const { db, company, user, error } = await workspace();
+    if (error || !company || !user) return error!;
+    return apiTokens.mintApiToken(db, {
+      userId: user.id,
+      companyId: company.id,
+      label: data.label,
+    });
+  });
+
+export const revokeApiTokenFn = createServerFn({ method: "POST" })
+  .validator((data: { id: number }) => data)
+  .handler(async ({ data }) => {
+    const { db, user, error } = await workspace();
+    if (error || !user) return error!;
+    return apiTokens.revokeApiToken(db, user.id, data.id);
+  });

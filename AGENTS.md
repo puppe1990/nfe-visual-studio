@@ -38,6 +38,8 @@ src/
 
 | Symbol | File |
 |--------|------|
+| `mintApiToken` / `resolveApiToken` | `domain/api-tokens.ts` |
+| `handleApiV1` | `domain/api-v1.ts` (Bearer dispatcher; splat `routes/api/v1/$.ts`) |
 | `createInvoiceDraft` | `domain/invoices.ts` (re-exports read/lifecycle/delivery/dashboard) |
 | `getInvoice` / `listInvoices` | `domain/invoice-read.ts` |
 | `transmitInvoice` / `cancelInvoice` | `domain/invoice-lifecycle.ts` |
@@ -57,13 +59,14 @@ src/
 | `/painel` | Auth dashboard (not `/`) |
 | `/nfse` `/emitir-nfse` | NFS-e list / emit |
 | `/notas` `/emitir` | NF-e 55 list / emit |
-| `/login` `/cadastro` `/configuracoes` | Session + emitente |
+| `/login` `/cadastro` `/configuracoes` | Session + emitente. Tab `api` mints Bearer tokens (cookie only) |
+| `/api/v1/*` | Bearer JSON (`handleApiV1`). Cookie session does not apply. |
 | `/blog` `/blog/$slug` | Public blog. Content lives in `content/blog/`, typed blocks — never raw HTML |
 | `/sitemap.xml` `/robots.txt` | Server handlers in `routes/*[.]ts` built from `domain/blog-sitemap.ts` |
 
 Public routes are decided by `lib/public-paths.ts` (`isPublicPath`), not by a list inside `__root.tsx`. Blog loaders use `readVisitorSignedIn` so DB failure degrades to anonymous instead of 500.
 
-Auth: cookie session. Client never statically imports `*.server.ts`. After login/cadastro navigate to `/painel`.
+Auth: cookie session on HTML pages. `/api/v1` is Bearer (`nfe_…`, table `api_tokens`). Token CRUD is cookie `listApiTokensFn` / `createApiTokenFn` / `revokeApiTokenFn`. Compact JSON lives in `domain/api-compact.ts`. MCP/CLI is `ferramentas/nfe-facil-mcp` — it never opens SQLite or talks to SEFAZ/Pref. Client never statically imports `*.server.ts`. After login/cadastro navigate to `/painel`.
 
 ## Env / deploy
 

@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router"
 import { useState } from "react";
 
 import { AppShell } from "../components/AppShell";
+import { ConfigApiTokensForm } from "../components/ConfigApiTokensForm";
 import { ConfigCertificateForm } from "../components/ConfigCertificateForm";
 import { ConfigCompanyForm } from "../components/ConfigCompanyForm";
 import type { ConfigFormFeedback } from "../components/ConfigFormField";
@@ -15,7 +16,7 @@ import {
   listInutilizationsFn,
 } from "../fns/nfe-functions";
 
-const CONFIG_TABS = ["empresa", "sessao", "certificado", "inutilizacao"] as const;
+const CONFIG_TABS = ["empresa", "sessao", "certificado", "inutilizacao", "api"] as const;
 type ConfigTab = (typeof CONFIG_TABS)[number];
 
 export const Route = createFileRoute("/configuracoes")({
@@ -89,7 +90,7 @@ function ConfigPage() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Configurações</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            Empresa, sessão, certificado e inutilização em abas
+            Empresa, sessão, certificado, inutilização e API em abas
           </p>
         </div>
 
@@ -117,6 +118,7 @@ function ConfigPage() {
             <TabsTrigger value="sessao">Sessão e senha</TabsTrigger>
             <TabsTrigger value="certificado">Certificado A1</TabsTrigger>
             <TabsTrigger value="inutilizacao">Inutilização</TabsTrigger>
+            <TabsTrigger value="api">API</TabsTrigger>
           </TabsList>
 
           <TabsContent value="empresa">
@@ -148,6 +150,10 @@ function ConfigPage() {
               feedback={feedback}
               onSaved={onSaved}
             />
+          </TabsContent>
+
+          <TabsContent value="api">
+            <ConfigApiTokensForm feedback={feedback} />
           </TabsContent>
         </Tabs>
 
