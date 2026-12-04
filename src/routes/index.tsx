@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { JsonLd } from "../components/blog/JsonLd";
+import { LandingCompare } from "../components/landing/LandingCompare";
 import { LandingCta } from "../components/landing/LandingCta";
 import { LandingFaq } from "../components/landing/LandingFaq";
 import { LandingFooter } from "../components/landing/LandingFooter";
 import { LandingHeader } from "../components/landing/LandingHeader";
 import { LandingHero } from "../components/landing/LandingHero";
 import { LandingHowItWorks } from "../components/landing/LandingHowItWorks";
+import { LandingIntegrations } from "../components/landing/LandingIntegrations";
 import { LandingPageFrame } from "../components/landing/LandingPageFrame";
 import { LandingProducts } from "../components/landing/LandingProducts";
 import { LandingProofStrip } from "../components/landing/LandingProofStrip";
@@ -48,7 +50,9 @@ function LandingPage() {
       <main id="topo">
         <LandingHero signedIn={signedIn} />
         <LandingProofStrip />
+        <LandingCompare />
         <LandingProducts />
+        <LandingIntegrations />
         <LandingHowItWorks />
         <LandingFaq />
         <LandingCta signedIn={signedIn} />

@@ -40,6 +40,46 @@ describe("landing shell", () => {
     expect(hero).not.toMatch(/landing-btn/);
     expect(cta).not.toMatch(/landing-btn/);
   });
+
+  it("puts hero bullets and the painel preview in the hero", () => {
+    const hero = readSrc("components/landing/LandingHero.tsx");
+    expect(hero).toMatch(/LANDING_HERO\.bullets/);
+    expect(hero).toMatch(/LandingAppPreview/);
+  });
+
+  it("follows the homepage framework section order", () => {
+    const home = readSrc("routes/index.tsx");
+    const main = home.slice(home.indexOf("<main"));
+    const order = [
+      "LandingHero",
+      "LandingProofStrip",
+      "LandingCompare",
+      "LandingProducts",
+      "LandingIntegrations",
+      "LandingHowItWorks",
+      "LandingFaq",
+      "LandingCta",
+    ];
+    const indexes = order.map((name) => main.indexOf(name));
+    expect(indexes.every((index) => index >= 0)).toBe(true);
+    expect(indexes).toEqual([...indexes].sort((left, right) => left - right));
+  });
+
+  it("renders compare, capabilities and official integrations on panel cards", () => {
+    const compare = readSrc("components/landing/LandingCompare.tsx");
+    const products = readSrc("components/landing/LandingProducts.tsx");
+    const integrations = readSrc("components/landing/LandingIntegrations.tsx");
+    expect(compare).toMatch(/LANDING_COMPARE/);
+    expect(compare).toMatch(/id="comparar"/);
+    expect(compare).toMatch(/border-border bg-card/);
+    expect(products).toMatch(/LANDING_CAPABILITIES/);
+    expect(products).toMatch(/LANDING_PRODUCTS_HEADING/);
+    expect(integrations).toMatch(/LANDING_INTEGRATIONS/);
+    expect(integrations).toMatch(/id="integracoes"/);
+    expect(integrations).toMatch(/border-border bg-card/);
+    expect(compare).not.toMatch(/landing-btn|Fraunces/);
+    expect(integrations).not.toMatch(/landing-btn|Fraunces/);
+  });
 });
 
 describe("public blog chrome", () => {
