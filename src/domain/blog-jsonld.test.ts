@@ -52,7 +52,7 @@ describe("buildBlogPostingJsonLd", () => {
       "@type": "WebPage",
       "@id": `${SITE}/blog/codigo-servico-nfse-sao-paulo`,
     });
-    expect(jsonLd.image).toBe(`${SITE}/og.png`);
+    expect(jsonLd.image).toBe(`${SITE}/img/blog/codigo-servico-nfse-sao-paulo.jpg`);
     expect(jsonLd.author).toEqual({ "@type": "Organization", name: "NFeFácil" });
     expect(jsonLd.publisher).toEqual({
       "@type": "Organization",
@@ -128,12 +128,14 @@ describe("buildBlogIndexJsonLd", () => {
         headline: "Primeiro",
         url: `${SITE}/blog/a`,
         datePublished: "2026-12-04",
+        image: `${SITE}/img/blog/a.jpg`,
       }),
       expect.objectContaining({
         "@type": "BlogPosting",
         headline: "Segundo",
         url: `${SITE}/blog/b`,
         datePublished: "2026-10-14",
+        image: `${SITE}/img/blog/b.jpg`,
       }),
     ]);
   });
@@ -181,11 +183,12 @@ describe("serializeJsonLd", () => {
 });
 
 describe("catálogo publicado", () => {
-  it("gera BlogPosting com URL do slug para cada post", () => {
+  it("gera BlogPosting com URL do slug e capa fotográfica para cada post", () => {
     for (const post of listBlogPosts()) {
       const jsonLd = buildBlogPostingJsonLd(post, SITE);
       expect(jsonLd.url).toBe(`${SITE}/blog/${post.slug}`);
       expect(jsonLd.headline).toBe(post.title);
+      expect(jsonLd.image).toBe(`${SITE}/img/blog/${post.slug}.jpg`);
     }
   });
 });

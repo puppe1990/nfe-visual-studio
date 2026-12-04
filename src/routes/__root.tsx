@@ -11,6 +11,7 @@ import {
 import { getCurrentUserFn } from "../fns/auth-functions";
 import { useEffect, type ReactNode } from "react";
 
+import { isBlogArticlePath } from "../domain/blog";
 import { themeColorForPath } from "../lib/landing-theme";
 import { isPublicPath } from "../lib/public-paths";
 import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/site";
@@ -86,53 +87,55 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     }
   },
   loader: ({ location }) => ({ pathname: location.pathname }),
-  head: ({ loaderData }) => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: SITE_TITLE },
-      { name: "description", content: SITE_DESCRIPTION },
-      { name: "author", content: "NFeFácil" },
-      { property: "og:site_name", content: "NFeFácil" },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "pt_BR" },
-      { property: "og:url", content: SITE_URL },
-      { property: "og:title", content: SITE_TITLE },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:image", content: OG_IMAGE_URL },
-      { property: "og:image:secure_url", content: OG_IMAGE_URL },
-      { property: "og:image:type", content: "image/png" },
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      {
-        property: "og:image:alt",
-        content: SITE_TITLE,
-      },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: SITE_TITLE },
-      { name: "twitter:description", content: SITE_DESCRIPTION },
-      { name: "twitter:image", content: OG_IMAGE_URL },
-      {
-        name: "twitter:image:alt",
-        content: SITE_TITLE,
-      },
-      { name: "theme-color", content: themeColorForPath(loaderData?.pathname ?? "") },
-      { name: "mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "NFeFácil" },
-      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
-      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "manifest", href: "/manifest.webmanifest" },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const pathname = loaderData?.pathname ?? "";
+    const articleOg = isBlogArticlePath(pathname);
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: SITE_TITLE },
+        { name: "description", content: SITE_DESCRIPTION },
+        { name: "author", content: "NFeFácil" },
+        { property: "og:site_name", content: "NFeFácil" },
+        { property: "og:type", content: "website" },
+        { property: "og:locale", content: "pt_BR" },
+        { property: "og:url", content: SITE_URL },
+        { property: "og:title", content: SITE_TITLE },
+        { property: "og:description", content: SITE_DESCRIPTION },
+        ...(articleOg
+          ? []
+          : [
+              { property: "og:image", content: OG_IMAGE_URL },
+              { property: "og:image:secure_url", content: OG_IMAGE_URL },
+              { property: "og:image:type", content: "image/png" },
+              { property: "og:image:width", content: "1200" },
+              { property: "og:image:height", content: "630" },
+              { property: "og:image:alt", content: SITE_TITLE },
+              { name: "twitter:image", content: OG_IMAGE_URL },
+              { name: "twitter:image:alt", content: SITE_TITLE },
+            ]),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "twitter:title", content: SITE_TITLE },
+        { name: "twitter:description", content: SITE_DESCRIPTION },
+        { name: "theme-color", content: themeColorForPath(pathname) },
+        { name: "mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-capable", content: "yes" },
+        { name: "apple-mobile-web-app-title", content: "NFeFácil" },
+        { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      ],
+      links: [
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+        { rel: "manifest", href: "/manifest.webmanifest" },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,

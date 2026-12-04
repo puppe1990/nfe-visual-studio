@@ -37,6 +37,46 @@ export function blogPath(slug: string): string {
   return `/blog/${slug}`;
 }
 
+export function blogCoverPath(slug: string): string {
+  return `/img/blog/${slug}.jpg`;
+}
+
+export function blogCoverThumbPath(slug: string): string {
+  return `/img/blog/${slug}-sm.jpg`;
+}
+
+const FEATURED_SLUG = "como-emitir-nfs-e-sao-paulo";
+
+export function isBlogArticlePath(pathname: string): boolean {
+  return /^\/blog\/[a-z0-9]+(?:-[a-z0-9]+)*\/?$/.test(pathname);
+}
+
+export function splitFeaturedBlogPost(posts: readonly BlogPost[]): {
+  featured: BlogPost | undefined;
+  rest: BlogPost[];
+} {
+  if (posts.length === 0) return { featured: undefined, rest: [] };
+  const preferred = posts.find((post) => post.slug === FEATURED_SLUG);
+  const featured = preferred ?? posts[0];
+  return {
+    featured,
+    rest: posts.filter((post) => post.slug !== featured.slug),
+  };
+}
+
+export function relatedBlogPosts(
+  posts: readonly BlogPost[],
+  slug: string,
+  limit = 3,
+): BlogPost[] {
+  const current = findBlogPost(posts, slug);
+  const others = posts.filter((post) => post.slug !== slug);
+  if (!current) return others.slice(0, limit);
+  const sameTag = others.filter((post) => post.tag === current.tag);
+  const otherTag = others.filter((post) => post.tag !== current.tag);
+  return [...sameTag, ...otherTag].slice(0, limit);
+}
+
 export function postLastModified(post: BlogPost): string {
   return post.updatedAt ?? post.publishedAt;
 }
