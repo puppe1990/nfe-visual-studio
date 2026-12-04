@@ -1,26 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 
-import { LandingAuthFrame } from "../components/landing/LandingAuthFrame";
 import { PasswordInput } from "../components/PasswordInput";
 import { loginFn } from "../fns/auth-functions";
 
 export const Route = createFileRoute("/login")({
-  head: () => ({
-    meta: [{ title: "Entrar — NFeFácil" }],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap",
-      },
-    ],
-  }),
+  head: () => ({ meta: [{ title: "Entrar — NFeFácil" }] }),
   component: LoginPage,
 });
 
@@ -45,45 +30,53 @@ function LoginPage() {
   }
 
   return (
-    <LandingAuthFrame
-      title="Entrar no NFeFácil"
-      subtitle="Cada e-mail acessa só as empresas vinculadas a ele."
-    >
-      <form onSubmit={(e) => void submit(e)} className="mt-5 space-y-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+      <form
+        onSubmit={(e) => void submit(e)}
+        className="w-full max-w-sm space-y-4 rounded-xl border border-border bg-card p-6"
+      >
+        <div>
+          <Link to="/" className="text-xs font-medium text-primary hover:underline">
+            ← NFeFácil
+          </Link>
+          <h1 className="mt-2 text-xl font-semibold">Entrar no NFeFácil</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Cada e-mail acessa só as empresas vinculadas a ele.
+          </p>
+        </div>
         {error && (
           <p className="text-sm text-destructive" role="alert">
             {error}
           </p>
         )}
         <label className="block text-sm">
-          <span className="text-[var(--landing-mute)]">E-mail</span>
+          <span className="text-muted-foreground">E-mail</span>
           <input
             type="email"
-            className="landing-input mt-1.5"
+            className="mt-1.5 h-10 w-full rounded-md border border-border bg-background px-3"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
           />
         </label>
         <label className="block text-sm">
-          <span className="text-[var(--landing-mute)]">Senha</span>
-          <PasswordInput
-            value={password}
-            onChange={setPassword}
-            required
-            className="border-[var(--landing-rule)] bg-[var(--landing-sheet)] text-[var(--landing-ink)]"
-          />
+          <span className="text-muted-foreground">Senha</span>
+          <PasswordInput value={password} onChange={setPassword} required />
         </label>
-        <button type="submit" disabled={saving} className="landing-btn h-10 w-full">
+        <button
+          type="submit"
+          disabled={saving}
+          className="h-10 w-full rounded-md bg-primary text-sm font-medium text-primary-foreground disabled:opacity-60"
+        >
           {saving ? "Entrando…" : "Entrar"}
         </button>
-        <p className="text-center text-sm text-[var(--landing-mute)]">
+        <p className="text-center text-sm text-muted-foreground">
           Nova empresa?{" "}
-          <Link to="/cadastro" className="text-[var(--landing-ink)] underline">
+          <Link to="/cadastro" className="text-primary underline">
             Criar conta
           </Link>
         </p>
       </form>
-    </LandingAuthFrame>
+    </div>
   );
 }

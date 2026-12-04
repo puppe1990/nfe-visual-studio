@@ -8,14 +8,10 @@ export function landingPrimaryTo(signedIn: boolean): "/cadastro" | "/painel" {
   return signedIn ? "/painel" : "/cadastro";
 }
 
-export function landingPrimaryLabel(
-  signedIn: boolean,
-  surface: LandingSurface,
-): string {
+export function landingPrimaryLabel(signedIn: boolean, surface: LandingSurface): string {
   if (signedIn) {
     return surface === "hero" ? "Continuar no painel" : "Abrir painel";
   }
   if (surface === "hero") return "Começar a emitir";
-  if (surface === "cta") return "Criar conta grátis";
   return "Criar conta";
 }

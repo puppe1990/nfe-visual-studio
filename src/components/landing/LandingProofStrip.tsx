@@ -2,16 +2,10 @@ import { LANDING_PROOF } from "../../lib/landing-copy";
 
 export function LandingProofStrip() {
   return (
-    <section
-      id="prova"
-      className="border-y border-[var(--landing-rule)] bg-[color-mix(in_oklch,var(--landing-sheet)_70%,transparent)]"
-    >
-      <ul className="mx-auto grid max-w-6xl gap-px bg-[var(--landing-rule)] sm:grid-cols-4">
+    <section id="prova" className="border-y border-[var(--landing-rule)]">
+      <ul className="mx-auto grid max-w-6xl gap-8 px-6 py-16 sm:grid-cols-4 sm:px-8 sm:py-20">
         {LANDING_PROOF.map((fact) => (
-          <li
-            key={fact}
-            className="bg-[var(--landing-paper)] px-5 py-5 text-center text-[12px] font-semibold tracking-[0.12em] uppercase"
-          >
+          <li key={fact} className="text-sm leading-6 font-medium text-[var(--landing-ink)]">
             {fact}
           </li>
         ))}

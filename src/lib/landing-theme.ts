@@ -1,8 +1,8 @@
-/** System `--primary` / favicon tile. Keep this on the authenticated shell. */
+/** System `--primary` / favicon tile. Same hex on the LP chrome. */
 export const APP_THEME_COLOR = "#005589";
 
-/** `.landing` paper (`oklch(0.96 0.015 90)`), measured from the live LP. */
-export const LANDING_THEME_COLOR = "#f6f2e7";
+/** Public LP `theme-color` matches the panel primary. */
+export const LANDING_THEME_COLOR = APP_THEME_COLOR;
 
 export function themeColorForPath(pathname: string): string {
   return isLandingThemePath(pathname) ? LANDING_THEME_COLOR : APP_THEME_COLOR;
