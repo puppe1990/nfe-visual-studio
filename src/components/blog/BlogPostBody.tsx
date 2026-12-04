@@ -14,7 +14,7 @@ function BlogBlockView({ block }: { block: BlogBlock }) {
   switch (block.kind) {
     case "heading":
       return (
-        <h2 className="landing-display pt-4 text-2xl font-semibold leading-snug">{block.text}</h2>
+        <h2 className="pt-4 text-xl font-semibold tracking-tight">{block.text}</h2>
       );
     case "list":
       return (
@@ -23,7 +23,7 @@ function BlogBlockView({ block }: { block: BlogBlock }) {
             <li key={item} className="flex gap-3 text-[17px] leading-relaxed">
               <span
                 aria-hidden
-                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-[var(--landing-ink)]/40"
+                className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary/40"
               />
               <span>{item}</span>
             </li>
@@ -32,15 +32,15 @@ function BlogBlockView({ block }: { block: BlogBlock }) {
       );
     case "quote":
       return (
-        <blockquote className="border-l-2 border-[var(--landing-ink)] pl-5 text-lg italic leading-relaxed text-[var(--landing-mute)]">
+        <blockquote className="border-l-2 border-primary pl-5 text-base leading-7 text-muted-foreground">
           {block.text}
         </blockquote>
       );
     case "callout":
       return (
-        <aside className="rounded-[var(--radius)] border border-[var(--landing-rule)] bg-[var(--landing-sheet)] p-5">
-          <p className="landing-display text-sm font-semibold">{block.title}</p>
-          <p className="mt-1 text-[15px] leading-relaxed text-[var(--landing-mute)]">
+        <aside className="rounded-xl border border-border bg-card p-5">
+          <p className="text-sm font-semibold">{block.title}</p>
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             {block.text}
           </p>
         </aside>

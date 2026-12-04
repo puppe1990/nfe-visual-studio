@@ -4,6 +4,7 @@ import { BlogPostBody } from "../../components/blog/BlogPostBody";
 import { JsonLd } from "../../components/blog/JsonLd";
 import { LandingFooter } from "../../components/landing/LandingFooter";
 import { LandingHeader } from "../../components/landing/LandingHeader";
+import { LandingPageFrame } from "../../components/landing/LandingPageFrame";
 import { blogPath, estimateReadingMinutes, formatBlogDate, getBlogPost } from "../../domain/blog";
 import { buildBlogPostingJsonLd, buildBreadcrumbListJsonLd } from "../../domain/blog-jsonld";
 import { absoluteUrl } from "../../domain/blog-sitemap";
@@ -37,19 +38,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { name: "twitter:description", content: post.description },
         { name: "twitter:image", content: OG_IMAGE_URL },
       ],
-      links: [
-        { rel: "canonical", href: url },
-        { rel: "preconnect", href: "https://fonts.googleapis.com" },
-        {
-          rel: "preconnect",
-          href: "https://fonts.gstatic.com",
-          crossOrigin: "anonymous",
-        },
-        {
-          rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap",
-        },
-      ],
+      links: [{ rel: "canonical", href: url }],
     };
   },
   component: BlogPostPage,
@@ -59,7 +48,7 @@ function BlogPostPage() {
   const { post, signedIn } = Route.useLoaderData();
 
   return (
-    <div className="landing min-h-screen">
+    <LandingPageFrame>
       <JsonLd data={buildBlogPostingJsonLd(post, SITE_URL)} />
       <JsonLd
         data={buildBreadcrumbListJsonLd(
@@ -71,36 +60,31 @@ function BlogPostPage() {
           SITE_URL,
         )}
       />
-      <div className="landing-grain" aria-hidden />
       <LandingHeader signedIn={signedIn} />
-      <main className="relative z-10 mx-auto max-w-2xl px-5 py-12 sm:px-8">
-        <Link
-          to="/blog"
-          className="text-sm text-[var(--landing-mute)] hover:text-[var(--landing-ink)]"
-        >
+      <main className="mx-auto max-w-2xl px-6 py-12 sm:px-8">
+        <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">
           ← Blog
         </Link>
-        <div className="mt-6 flex flex-wrap items-center gap-2 text-[11px] tracking-[0.14em] text-[var(--landing-mute)] uppercase">
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span>{post.tag}</span>
           <span aria-hidden>·</span>
           <time dateTime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
           <span aria-hidden>·</span>
           <span>{estimateReadingMinutes(post.blocks)} min de leitura</span>
         </div>
-        <h1 className="landing-display mt-4 text-3xl font-semibold leading-tight sm:text-4xl">
-          {post.title}
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-[var(--landing-mute)]">
-          {post.description}
-        </p>
+        <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{post.title}</h1>
+        <p className="mt-4 text-base leading-7 text-muted-foreground">{post.description}</p>
         <BlogPostBody blocks={post.blocks} />
-        <div className="mt-12 border-t border-[var(--landing-rule)] pt-6">
-          <Link to={landingPrimaryTo(signedIn)} className="landing-btn">
+        <div className="mt-12 border-t border-border pt-6">
+          <Link
+            to={landingPrimaryTo(signedIn)}
+            className="inline-flex h-10 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground shadow-sm"
+          >
             {landingPrimaryLabel(signedIn, "cta")}
           </Link>
         </div>
       </main>
       <LandingFooter />
-    </div>
+    </LandingPageFrame>
   );
 }

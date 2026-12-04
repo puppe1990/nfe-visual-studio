@@ -4,6 +4,7 @@ import { BlogCard } from "../../components/blog/BlogCard";
 import { JsonLd } from "../../components/blog/JsonLd";
 import { LandingFooter } from "../../components/landing/LandingFooter";
 import { LandingHeader } from "../../components/landing/LandingHeader";
+import { LandingPageFrame } from "../../components/landing/LandingPageFrame";
 import { listBlogPosts } from "../../domain/blog";
 import { buildBlogIndexJsonLd } from "../../domain/blog-jsonld";
 import { absoluteUrl } from "../../domain/blog-sitemap";
@@ -30,19 +31,7 @@ export const Route = createFileRoute("/blog/")({
       { name: "twitter:description", content: BLOG_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
     ],
-    links: [
-      { rel: "canonical", href: BLOG_URL },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      {
-        rel: "preconnect",
-        href: "https://fonts.gstatic.com",
-        crossOrigin: "anonymous",
-      },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap",
-      },
-    ],
+    links: [{ rel: "canonical", href: BLOG_URL }],
   }),
   loader: async () => ({ signedIn: await readVisitorSignedIn() }),
   component: BlogIndexPage,
@@ -53,26 +42,25 @@ function BlogIndexPage() {
   const posts = listBlogPosts();
 
   return (
-    <div className="landing min-h-screen">
+    <LandingPageFrame>
       <JsonLd data={buildBlogIndexJsonLd(listBlogPosts(), SITE_URL)} />
-      <div className="landing-grain" aria-hidden />
       <LandingHeader signedIn={signedIn} />
-      <main className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8">
-        <p className="text-[11px] tracking-[0.14em] text-[var(--landing-mute)] uppercase">Blog</p>
-        <h1 className="landing-display mt-3 text-4xl font-semibold sm:text-5xl">
+      <main className="mx-auto max-w-4xl px-6 py-14 sm:px-8">
+        <p className="text-xs tracking-wide text-muted-foreground uppercase">Blog</p>
+        <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
           Nota fiscal sem mistério
         </h1>
-        <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-[var(--landing-mute)]">
+        <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
           O que a Prefeitura e a SEFAZ exigem, explicado sem jargão de contabilidade. Guias curtos
           para quem emite sozinho.
         </p>
-        <div className="mt-12 grid gap-10 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {posts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>
       </main>
       <LandingFooter />
-    </div>
+    </LandingPageFrame>
   );
 }

@@ -37,13 +37,23 @@ describe("themeColorForPath", () => {
 });
 
 describe("public funnel markup", () => {
-  it("landing primary chrome uses system --primary, not ink", () => {
-    const css = readSrc("styles.css");
-    expect(css).toMatch(/\.landing-btn\s*\{[^}]*background:\s*var\(--primary\)/);
-    expect(css).toMatch(/\.landing-btn\s*\{[^}]*color:\s*var\(--primary-foreground\)/);
-
+  it("landing chrome uses the same primary mark as AppShell", () => {
     const header = readSrc("components/landing/LandingHeader.tsx");
-    expect(header).not.toMatch(/\bbg-primary\b/);
+    expect(header).toMatch(/bg-primary text-primary-foreground/);
+    expect(header).toMatch(/rounded-lg/);
+    expect(header).toMatch(/Emissão de NF-e/);
+    expect(header).not.toMatch(/landing-ink|landing-btn|landing-mute/);
+
+    const appShell = readSrc("components/AppShell.tsx");
+    expect(appShell).toMatch(/bg-primary text-primary-foreground/);
+    expect(appShell).toMatch(/Emissão de NF-e/);
+  });
+
+  it("drops the paper landing stylesheet", () => {
+    const css = readSrc("styles.css");
+    expect(css).not.toMatch(/--landing-paper/);
+    expect(css).not.toMatch(/\.landing-btn/);
+    expect(css).not.toMatch(/Fraunces|Figtree/);
   });
 
   it.each(["routes/login.tsx", "routes/cadastro.tsx"])(
