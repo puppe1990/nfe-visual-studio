@@ -6,6 +6,7 @@ export const nfseSemIntermediario: BlogPost = {
   description:
     "O intermediário só entrega o XML no webservice. Veja o que você ganha e o que assume ao cortar essa camada do processo de emissão.",
   publishedAt: "2026-10-27",
+  updatedAt: "2026-12-04",
   tag: "NFS-e",
   blocks: [
     {
@@ -46,6 +47,22 @@ export const nfseSemIntermediario: BlogPost = {
       kind: "callout",
       title: "A conta real",
       text: "Não é só a mensalidade. É o tempo gasto na conciliação quando uma nota falha no meio do caminho e ninguém do seu lado tem o XML original para reenviar.",
+    },
+    {
+      kind: "heading",
+      text: "O que fica no seu lado",
+    },
+    {
+      kind: "list",
+      items: [
+        "O XML assinado de cada RPS, com o retorno da Prefeitura.",
+        "A sequência de série e número, para o próximo envio não colidir.",
+        "O código de verificação, para consultar e imprimir no portal.",
+      ],
+    },
+    {
+      kind: "paragraph",
+      text: "Intermediário guarda isso no banco dele. Quando a mensalidade atrasa ou a API muda, você descobre que a nota existe na Prefeitura e o XML original não está na sua máquina.",
     },
     {
       kind: "heading",

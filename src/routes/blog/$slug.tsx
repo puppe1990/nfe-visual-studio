@@ -1,9 +1,11 @@
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 import { BlogPostBody } from "../../components/blog/BlogPostBody";
+import { JsonLd } from "../../components/blog/JsonLd";
 import { LandingFooter } from "../../components/landing/LandingFooter";
 import { LandingHeader } from "../../components/landing/LandingHeader";
 import { blogPath, estimateReadingMinutes, formatBlogDate, getBlogPost } from "../../domain/blog";
+import { buildBlogPostingJsonLd, buildBreadcrumbListJsonLd } from "../../domain/blog-jsonld";
 import { absoluteUrl } from "../../domain/blog-sitemap";
 import { landingPrimaryLabel, landingPrimaryTo } from "../../lib/landing-session";
 import { OG_IMAGE_URL, SITE_URL } from "../../lib/site";
@@ -58,6 +60,17 @@ function BlogPostPage() {
 
   return (
     <div className="landing min-h-screen">
+      <JsonLd data={buildBlogPostingJsonLd(post, SITE_URL)} />
+      <JsonLd
+        data={buildBreadcrumbListJsonLd(
+          [
+            { name: "Início", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: blogPath(post.slug) },
+          ],
+          SITE_URL,
+        )}
+      />
       <div className="landing-grain" aria-hidden />
       <LandingHeader signedIn={signedIn} />
       <main className="relative z-10 mx-auto max-w-2xl px-5 py-12 sm:px-8">
