@@ -2,19 +2,19 @@ import { LANDING_STEPS } from "../../lib/landing-copy";
 
 export function LandingHowItWorks() {
   return (
-    <section id="como" className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
-      <h2 className="landing-display text-3xl font-semibold sm:text-4xl">
-        Como você emite
-      </h2>
-      <ol className="mt-10 grid gap-6 sm:grid-cols-3">
-        {LANDING_STEPS.map((step) => (
-          <li key={step.n} className="border-t border-[var(--landing-rule)] pt-4">
-            <p className="landing-display text-sm">{step.n}</p>
-            <h3 className="mt-2 text-lg font-semibold">{step.title}</h3>
-            <p className="mt-1 text-sm text-[var(--landing-mute)]">{step.text}</p>
-          </li>
-        ))}
-      </ol>
+    <section id="como" className="border-b border-[var(--landing-rule)]">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
+        <h2 className="landing-display text-3xl font-medium sm:text-4xl">Como você emite</h2>
+        <ol className="mt-12 grid gap-10 sm:grid-cols-3 sm:gap-12">
+          {LANDING_STEPS.map((step) => (
+            <li key={step.n}>
+              <p className="landing-display text-sm text-[var(--landing-mute)]">{step.n}</p>
+              <h3 className="mt-3 text-lg font-medium">{step.title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[var(--landing-mute)]">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

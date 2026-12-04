@@ -20,15 +20,14 @@ describe("themeColorForPath", () => {
     expect(themeColorForPath("/configuracoes")).toBe(APP_THEME_COLOR);
   });
 
-  it("paints public LP surfaces with paper, not the panel primary", () => {
-    expect(LANDING_THEME_COLOR).toBe("#f6f2e7");
-    expect(LANDING_THEME_COLOR).not.toBe(APP_THEME_COLOR);
-    expect(themeColorForPath("/")).toBe(LANDING_THEME_COLOR);
-    expect(themeColorForPath("/login")).toBe(LANDING_THEME_COLOR);
-    expect(themeColorForPath("/cadastro")).toBe(LANDING_THEME_COLOR);
-    expect(themeColorForPath("/blog")).toBe(LANDING_THEME_COLOR);
-    expect(themeColorForPath("/blog/codigo-servico-nfse-sao-paulo")).toBe(LANDING_THEME_COLOR);
-    expect(themeColorForPath("/login/")).toBe(LANDING_THEME_COLOR);
+  it("paints the public LP with the same system blue", () => {
+    expect(LANDING_THEME_COLOR).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/")).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/login")).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/cadastro")).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/blog")).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/blog/codigo-servico-nfse-sao-paulo")).toBe(APP_THEME_COLOR);
+    expect(themeColorForPath("/login/")).toBe(APP_THEME_COLOR);
   });
 
   it("does not treat the public API as landing chrome", () => {
@@ -38,26 +37,26 @@ describe("themeColorForPath", () => {
 });
 
 describe("public funnel markup", () => {
+  it("landing primary chrome uses system --primary, not ink", () => {
+    const css = readSrc("styles.css");
+    expect(css).toMatch(/\.landing-btn\s*\{[^}]*background:\s*var\(--primary\)/);
+    expect(css).toMatch(/\.landing-btn\s*\{[^}]*color:\s*var\(--primary-foreground\)/);
+
+    const header = readSrc("components/landing/LandingHeader.tsx");
+    expect(header).not.toMatch(/\bbg-primary\b/);
+  });
+
   it.each(["routes/login.tsx", "routes/cadastro.tsx"])(
-    "%s does not use panel primary classes",
+    "%s uses panel primary on the submit button",
     (relativeFromSrc) => {
       const src = readSrc(relativeFromSrc);
-      expect(src).not.toMatch(/\bbg-primary\b/);
-      expect(src).not.toMatch(/\btext-primary\b/);
-      expect(src).toMatch(/LandingAuthFrame/);
+      expect(src).toMatch(/\bbg-primary\b/);
+      expect(src).not.toMatch(/LandingAuthFrame/);
     },
   );
 
-  it("auth frame sits on landing paper", () => {
-    const src = readSrc("components/landing/LandingAuthFrame.tsx");
-    expect(src).toMatch(/className="landing /);
-    expect(src).not.toMatch(/\bbg-primary\b/);
-    expect(src).not.toMatch(/\btext-primary\b/);
-  });
-
-  it("root theme-color follows the path instead of hardcoding panel blue", () => {
+  it("root theme-color follows the path helper", () => {
     const src = readSrc("routes/__root.tsx");
     expect(src).toMatch(/themeColorForPath/);
-    expect(src).not.toMatch(/name: "theme-color", content: "#005589"/);
   });
 });

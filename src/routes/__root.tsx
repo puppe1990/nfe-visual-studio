@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "NFeFácil — A nota sai daqui. Sem atravessador.",
+        content: SITE_TITLE,
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
@@ -114,7 +114,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:image", content: OG_IMAGE_URL },
       {
         name: "twitter:image:alt",
-        content: "NFeFácil — A nota sai daqui. Sem atravessador.",
+        content: SITE_TITLE,
       },
       { name: "theme-color", content: themeColorForPath(loaderData?.pathname ?? "") },
       { name: "mobile-web-app-capable", content: "yes" },
