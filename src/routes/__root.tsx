@@ -11,13 +11,9 @@ import {
 import { getCurrentUserFn } from "../fns/auth-functions";
 import { useEffect, type ReactNode } from "react";
 
+import { themeColorForPath } from "../lib/landing-theme";
 import { isPublicPath } from "../lib/public-paths";
-import {
-  OG_IMAGE_URL,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-  SITE_URL,
-} from "../lib/site";
+import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "../lib/site";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -89,7 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       throw redirect({ to: "/login" });
     }
   },
-  head: () => ({
+  loader: ({ location }) => ({ pathname: location.pathname }),
+  head: ({ loaderData }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -119,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         name: "twitter:image:alt",
         content: "NFeFácil — A nota sai daqui. Sem atravessador.",
       },
-      { name: "theme-color", content: "#005589" },
+      { name: "theme-color", content: themeColorForPath(loaderData?.pathname ?? "") },
       { name: "mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "NFeFácil" },

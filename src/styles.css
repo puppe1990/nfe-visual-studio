@@ -52,6 +52,24 @@
   opacity: 0.92;
 }
 
+.landing-input {
+  height: 2.5rem;
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--landing-rule);
+  background: var(--landing-sheet);
+  padding: 0 0.75rem;
+  color: var(--landing-ink);
+}
+
+.landing button[aria-pressed] {
+  color: var(--landing-mute);
+}
+
+.landing button[aria-pressed]:hover {
+  color: var(--landing-ink);
+}
+
 .landing-btn-ghost {
   display: inline-flex;
   height: 2.75rem;
