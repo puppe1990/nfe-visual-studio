@@ -69,4 +69,9 @@ describe("public funnel markup", () => {
     const src = readSrc("routes/__root.tsx");
     expect(src).toMatch(/themeColorForPath/);
   });
+
+  it("root omits the global og:image on article pages", () => {
+    const src = readSrc("routes/__root.tsx");
+    expect(src).toMatch(/isBlogArticlePath/);
+  });
 });

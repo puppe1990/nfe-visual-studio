@@ -6,9 +6,12 @@ import {
   estimateReadingMinutes,
   findBlogPost,
   formatBlogDate,
+  isBlogArticlePath,
   listBlogPosts,
   postLastModified,
+  relatedBlogPosts,
   sortBlogPosts,
+  splitFeaturedBlogPost,
 } from "./blog";
 import type { BlogPost } from "./blog";
 
@@ -80,6 +83,47 @@ describe("findBlogPost", () => {
 
   it("devolve undefined quando o slug não existe", () => {
     expect(findBlogPost([makePost()], makeSlug())).toBeUndefined();
+  });
+});
+
+describe("isBlogArticlePath", () => {
+  it("reconhece a rota de um artigo e ignora o índice", () => {
+    const slug = makeSlug();
+
+    expect(isBlogArticlePath(`/blog/${slug}`)).toBe(true);
+    expect(isBlogArticlePath(`/blog/${slug}/`)).toBe(true);
+    expect(isBlogArticlePath("/blog")).toBe(false);
+    expect(isBlogArticlePath("/blog/")).toBe(false);
+    expect(isBlogArticlePath("/painel")).toBe(false);
+  });
+});
+
+describe("splitFeaturedBlogPost", () => {
+  it("destaca o guia de emissão paulistana no índice", () => {
+    const { featured, rest } = splitFeaturedBlogPost(listBlogPosts());
+
+    expect(featured?.slug).toBe("como-emitir-nfs-e-sao-paulo");
+    expect(rest).toHaveLength(7);
+    expect(rest.map((post) => post.slug)).not.toContain("como-emitir-nfs-e-sao-paulo");
+  });
+});
+
+describe("relatedBlogPosts", () => {
+  it("exclui o artigo atual e prefere a mesma tag", () => {
+    const tag = "NFS-e";
+    const current = makePost({ slug: "atual", tag });
+    const sameTag = makePost({ slug: "irmao", tag });
+    const otherTag = makePost({ slug: "outro", tag: "NF-e" });
+
+    const related = relatedBlogPosts([otherTag, current, sameTag], "atual", 3);
+
+    expect(related.map((post) => post.slug)).toEqual(["irmao", "outro"]);
+  });
+
+  it("respeita o limite", () => {
+    const posts = [makePost({ slug: "a" }), makePost({ slug: "b" }), makePost({ slug: "c" })];
+
+    expect(relatedBlogPosts(posts, "a", 1)).toHaveLength(1);
   });
 });
 
@@ -180,5 +224,45 @@ describe("listBlogPosts", () => {
         "emitir-nota-fiscal-prefeitura-sao-paulo",
       ]),
     );
+  });
+
+  it("mantém os oito slugs e títulos publicados", () => {
+    const bySlug = Object.fromEntries(listBlogPosts().map((post) => [post.slug, post.title]));
+
+    expect(bySlug).toEqual({
+      "ccm-nfs-e-sao-paulo": "CCM em São Paulo: o cadastro que libera a NFS-e",
+      "certificado-a1-nfse-nfe":
+        "Certificado A1 para NFS-e e NF-e: o que conferir antes de emitir",
+      "codigo-servico-nfse-sao-paulo":
+        "Código de serviço na NFS-e de São Paulo: como escolher o certo",
+      "como-emitir-nfs-e-sao-paulo":
+        "Como emitir NFS-e em São Paulo sem depender de intermediário",
+      "como-emitir-rps-sao-paulo": "Como emitir RPS em São Paulo e converter em NFS-e",
+      "emitir-nota-fiscal-prefeitura-sao-paulo":
+        "Como emitir nota fiscal na Prefeitura de São Paulo",
+      "nfe-ou-nfse-qual-usar": "NF-e ou NFS-e: qual nota a sua empresa precisa emitir",
+      "nfs-e-sem-intermediario":
+        "NFS-e sem intermediário: o que muda quando você fala direto com a Prefeitura",
+    });
+  });
+
+  it("guarda os seis códigos oficiais da Pref. SP no artigo que já rankeia", () => {
+    const post = listBlogPosts().find((item) => item.slug === "codigo-servico-nfse-sao-paulo");
+    const text = JSON.stringify(post?.blocks);
+
+    expect(text).toContain("01880");
+    expect(text).toContain("02690");
+    expect(text).toContain("02691");
+    expect(text).toContain("02879");
+    expect(text).toContain("02917");
+    expect(text).toContain("02933");
+    expect(text).toMatch(/complementar/);
+    expect(text).toMatch(/IN SF\/SUREM 08\/2011/);
+  });
+
+  it("dá a cada guia pelo menos três minutos de leitura", () => {
+    for (const post of listBlogPosts()) {
+      expect(estimateReadingMinutes(post.blocks)).toBeGreaterThanOrEqual(3);
+    }
   });
 });

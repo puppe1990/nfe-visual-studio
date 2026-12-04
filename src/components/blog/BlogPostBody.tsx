@@ -2,7 +2,7 @@ import type { BlogBlock } from "../../domain/blog";
 
 export function BlogPostBody({ blocks }: { blocks: readonly BlogBlock[] }) {
   return (
-    <div className="mt-10 space-y-6">
+    <div className="space-y-6">
       {blocks.map((block, index) => (
         <BlogBlockView key={`${block.kind}-${index}`} block={block} />
       ))}

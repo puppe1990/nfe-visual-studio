@@ -1,5 +1,5 @@
 import { SITE_DESCRIPTION } from "../lib/site";
-import { blogPath, postLastModified, type BlogPost } from "./blog";
+import { blogCoverPath, blogPath, postLastModified, type BlogPost } from "./blog";
 import { absoluteUrl } from "./blog-sitemap";
 
 export const PUBLISHER_NAME = "NFeFácil";
@@ -23,7 +23,7 @@ export function buildBlogPostingJsonLd(post: BlogPost, siteUrl: string): JsonLdO
     inLanguage: "pt-BR",
     url,
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    image: publisherLogo(siteUrl),
+    image: absoluteUrl(siteUrl, blogCoverPath(post.slug)),
     author: { "@type": "Organization", name: PUBLISHER_NAME },
     publisher: publisher(siteUrl),
     keywords: post.tag,
@@ -62,6 +62,7 @@ export function buildBlogIndexJsonLd(posts: readonly BlogPost[], siteUrl: string
       description: post.description,
       datePublished: post.publishedAt,
       url: absoluteUrl(siteUrl, blogPath(post.slug)),
+      image: absoluteUrl(siteUrl, blogCoverPath(post.slug)),
     })),
   };
 }

@@ -6,11 +6,12 @@ export const comoEmitirRpsSaoPaulo: BlogPost = {
   description:
     "Série, número e conversão: o Recibo Provisório de Serviços é o que você envia à Prefeitura. A NFS-e só existe depois do retorno autorizado.",
   publishedAt: "2026-12-04",
+  updatedAt: "2026-12-04",
   tag: "NFS-e",
   blocks: [
     {
       kind: "paragraph",
-      text: "Em São Paulo você não “emite a NFS-e” no sentido de inventar o número da nota. Você emite um RPS — Recibo Provisório de Serviços — com série e número seus. A Prefeitura recebe, autoriza e devolve o número definitivo da NFS-e e o código de verificação.",
+      text: "Em São Paulo você não inventa o número da NFS-e. Você emite um RPS, Recibo Provisório de Serviços, com série e número seus. A Prefeitura recebe, autoriza e devolve o número definitivo da NFS-e e o código de verificação. Sem esse retorno, o recibo ainda não é nota.",
     },
     {
       kind: "heading",
@@ -26,12 +27,20 @@ export const comoEmitirRpsSaoPaulo: BlogPost = {
       ],
     },
     {
+      kind: "paragraph",
+      text: "A discriminação descreve o serviço. O código diz o item da lista. Os dois precisam conversar: 02933 com texto de “assistência técnica em impressora” é o tipo de nota que o webservice até autoriza e a fiscalização lê depois. Escreva o que foi prestado, no idioma do código.",
+    },
+    {
       kind: "heading",
       text: "Série e número",
     },
     {
       kind: "paragraph",
       text: "A sequência é por série, não por dia e não por cliente. Se o último RPS autorizado na série A foi o 73, o próximo é o 74. Pular número ou repetir número é rejeição imediata. Trocar de série no meio do mês só faz sentido se você realmente abriu outra numeração e pretende mantê-la.",
+    },
+    {
+      kind: "paragraph",
+      text: "No NFeFácil a série padrão de quem começa é A, e o próximo número fica no cadastro da empresa. Cada autorização incrementa esse número. Não edite a sequência na mão para “voltar um” depois de uma autorização: o número já pertence à NFS-e.",
     },
     {
       kind: "callout",
@@ -53,11 +62,19 @@ export const comoEmitirRpsSaoPaulo: BlogPost = {
     },
     {
       kind: "paragraph",
-      text: "Cancelar um RPS que ainda não converteu é uma operação. Cancelar uma NFS-e já autorizada é outra, com prazo e motivo. Não misture os dois no mesmo botão.",
+      text: "Guarde os quatro: série e número do RPS, número da NFS-e e código de verificação. O PDF oficial sai da consulta do contribuinte em nfe.prefeitura.sp.gov.br. O XML autorizado é o documento; o PDF é a representação.",
     },
     {
-      kind: "quote",
-      text: "O RPS é seu. A NFS-e é o carimbo da Prefeitura em cima dele.",
+      kind: "heading",
+      text: "Cancelar RPS e cancelar NFS-e",
+    },
+    {
+      kind: "paragraph",
+      text: "Cancelar um RPS que ainda não converteu é uma operação. Cancelar uma NFS-e já autorizada é outra, com prazo e motivo. Não misture os dois no mesmo botão. Depois da autorização, o número da nota existe no município; o cancelamento segue a regra da Prefeitura, não a vontade do emissor de “apagar o envio”.",
+    },
+    {
+      kind: "paragraph",
+      text: "Se o RPS foi rejeitado, não há o que cancelar: corrija e reenvie. Se autorizou com tomador ou valor errado, aí sim entra o cancelamento da NFS-e, dentro do prazo, e a emissão de um RPS novo com o próximo número da série.",
     },
   ],
 };

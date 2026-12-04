@@ -93,4 +93,29 @@ describe("public blog chrome", () => {
       expect(src).not.toMatch(/fonts\.googleapis\.com/);
     },
   );
+
+  it("article page uses a full-bleed photographic header and per-post og:image", () => {
+    const src = readSrc("routes/blog/$slug.tsx");
+    expect(src).toMatch(/blogCoverPath/);
+    expect(src).toMatch(/h-52/);
+    expect(src).toMatch(/object-cover/);
+    expect(src).toMatch(/md:h-80/);
+    expect(src).not.toMatch(/twitter:image", content: OG_IMAGE_URL/);
+    expect(src).not.toMatch(/og:image", content: OG_IMAGE_URL/);
+    expect(src).toMatch(/image\/jpeg/);
+    expect(src).toMatch(/og:image:secure_url/);
+    expect(src).toMatch(/relatedBlogPosts/);
+    expect(src).toMatch(/Continue nos guias/);
+  });
+
+  it("blog index features a cover then a thumbnail grid", () => {
+    const index = readSrc("routes/blog/index.tsx");
+    const card = readSrc("components/blog/BlogCard.tsx");
+    expect(index).toMatch(/blogCoverPath/);
+    expect(index).toMatch(/Comece por aqui/);
+    expect(index).toMatch(/splitFeaturedBlogPost/);
+    expect(card).toMatch(/blogCoverThumbPath/);
+    expect(card).toMatch(/object-cover/);
+    expect(card).toMatch(/aspect-\[16\/9\]/);
+  });
 });

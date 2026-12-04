@@ -11,7 +11,7 @@ export const nfseSemIntermediario: BlogPost = {
   blocks: [
     {
       kind: "paragraph",
-      text: "Intermediário de nota faz uma coisa só: pega o seu XML e entrega ao webservice oficial. É uma camada útil quando o seu sistema não fala SOAP, e uma camada caríssima quando ele já fala.",
+      text: "Intermediário de nota faz uma coisa só: pega o seu XML e entrega ao webservice oficial. É uma camada útil quando o seu sistema não fala SOAP, e uma camada cara quando ele já fala. Focus, TecnoSpeed e equivalentes vivem nesse meio: recebem o seu certificado, montam a fila e devolvem o retorno da Prefeitura.",
     },
     {
       kind: "heading",
@@ -25,6 +25,10 @@ export const nfseSemIntermediario: BlogPost = {
         "A latência: cada emissão vira uma fila de terceiro.",
         "A escolha do próprio preço, que passa a depender do fornecedor.",
       ],
+    },
+    {
+      kind: "paragraph",
+      text: "Quando a mensalidade atrasa ou a API muda, a nota pode existir na Prefeitura e o XML original não estar na sua máquina. A conciliação vira e-mail para o suporte do intermediário. Quem emite todo dia sente isso no primeiro RPS que falha no meio do caminho.",
     },
     {
       kind: "heading",
@@ -41,12 +45,12 @@ export const nfseSemIntermediario: BlogPost = {
     },
     {
       kind: "paragraph",
-      text: "A parte chata não é o protocolo. É tratar rejeição, numeração e validade de certificado. É exatamente aí que um emissor pronto economiza o seu tempo: o protocolo é igual para todos, o tratamento de erro não.",
+      text: "O protocolo SOAP é o mesmo para todos. O que muda, e onde um emissor pronto economiza tempo, é o tratamento de rejeição, numeração e validade de certificado.",
     },
     {
       kind: "callout",
       title: "A conta real",
-      text: "Não é só a mensalidade. É o tempo gasto na conciliação quando uma nota falha no meio do caminho e ninguém do seu lado tem o XML original para reenviar.",
+      text: "Uma nota que falha no meio do caminho e cujo XML original não está no seu lado custa conciliação: e-mail para o suporte, fila e, às vezes, reemissão no portal.",
     },
     {
       kind: "heading",
@@ -62,7 +66,7 @@ export const nfseSemIntermediario: BlogPost = {
     },
     {
       kind: "paragraph",
-      text: "Intermediário guarda isso no banco dele. Quando a mensalidade atrasa ou a API muda, você descobre que a nota existe na Prefeitura e o XML original não está na sua máquina.",
+      text: "O NFeFácil envia o RPS no SOAP da Pref. SP. Não passa por Focus nem TecnoSpeed. O certificado A1 fica no seu cadastro, o histórico no seu banco, a numeração da série A sob o seu controle. O mesmo A1 assina a NF-e 55 na SEFAZ da UF do emitente.",
     },
     {
       kind: "heading",
@@ -70,11 +74,19 @@ export const nfseSemIntermediario: BlogPost = {
     },
     {
       kind: "paragraph",
-      text: "Comece emitindo uma nota com valor simbólico e cancele em seguida. Se o XML e o PDF batem com o seu cadastro de contribuinte, o caminho está pronto para valer.",
+      text: "Comece emitindo uma nota com valor simbólico e cancele em seguida, dentro do prazo da Prefeitura. Se o XML e o PDF batem com o seu cadastro de contribuinte (CCM, código de serviço, tomador), o caminho está pronto para valer. Confira também se o próximo número da série avançou só depois da autorização.",
     },
     {
-      kind: "quote",
-      text: "Emitir direto não é mais barato por ser simples. É mais barato por ser curto.",
+      kind: "paragraph",
+      text: "Quem já tem histórico no município pode importar as NFS-e que a Pref. SP já tem no CCM. O emissor consulta o webservice e grava as notas no banco local. Isso evita o buraco de “a partir de hoje” no meio de um ano fiscal.",
+    },
+    {
+      kind: "heading",
+      text: "O que você assume",
+    },
+    {
+      kind: "paragraph",
+      text: "Certificado vencendo, código de serviço errado e RPS fora de sequência passam a ser problema seu. Um emissor direto mostra esses três na tela, com o texto que a Prefeitura devolveu. A responsabilidade é o preço de cortar a fila.",
     },
   ],
 };
