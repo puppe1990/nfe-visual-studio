@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { FileCheck } from "lucide-react";
 
 import { LANDING_HERO } from "../../lib/landing-copy";
 import { landingPrimaryLabel, landingPrimaryTo } from "../../lib/landing-session";
@@ -14,6 +15,14 @@ export function LandingHero({ signedIn }: { signedIn: boolean }) {
           <span className="mt-1 block">{LANDING_HERO.subtitle}</span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">{LANDING_HERO.lede}</p>
+        <ul className="mt-6 max-w-xl space-y-2.5">
+          {LANDING_HERO.bullets.map((bullet) => (
+            <li key={bullet} className="flex items-start gap-2.5 text-sm leading-6">
+              <FileCheck className="mt-0.5 size-4 shrink-0 text-primary" />
+              <span>{bullet}</span>
+            </li>
+          ))}
+        </ul>
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <Link
             to={landingPrimaryTo(signedIn)}

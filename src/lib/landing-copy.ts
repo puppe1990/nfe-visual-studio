@@ -3,6 +3,11 @@ export const LANDING_HERO = {
   title: "NFS-e Paulistana na Prefeitura",
   subtitle: "NF-e 55 na SEFAZ",
   lede: "Você assina com o certificado A1 da empresa. O XML vai à Pref. SP e à SEFAZ da UF, sem Focus, sem TecnoSpeed e sem token de terceiro.",
+  bullets: [
+    "A NFS-e autorizada entra no portal da Pref. SP",
+    "A NF-e 55 segue o XML 4.00 da SEFAZ da UF",
+    "O A1 da empresa assina. Sem token de terceiro",
+  ],
 } as const;
 
 export const LANDING_PROOF = [
@@ -11,6 +16,32 @@ export const LANDING_PROOF = [
   "Assinatura com o A1 da empresa",
   "Sem Focus e sem TecnoSpeed",
 ] as const;
+
+export const LANDING_COMPARE = {
+  title: "Assine com o A1 da empresa",
+  lede: "O emitente assina. O XML chega na Pref. SP ou na SEFAZ da UF.",
+  problem: {
+    heading: "Token de terceiro",
+    items: [
+      "A assinatura passa por um token de Focus ou TecnoSpeed",
+      "O SOAP da Pref. SP e da SEFAZ fala com o gateway",
+      "O certificado fica no provedor",
+    ],
+  },
+  solution: {
+    heading: "NFeFácil",
+    items: [
+      "Você sobe o PFX A1 da empresa em Configurações",
+      "O SOAP vai com mTLS ao webservice oficial",
+      "NFS-e na Pref. SP; NF-e 55 na SEFAZ da UF",
+    ],
+  },
+} as const;
+
+export const LANDING_PRODUCTS_HEADING = {
+  title: "NFS-e Paulistana e NF-e 55",
+  lede: "Serviço na Pref. SP. Mercadoria na SEFAZ da UF.",
+} as const;
 
 export const LANDING_PRODUCTS = [
   {
@@ -24,6 +55,44 @@ export const LANDING_PRODUCTS = [
     text: "XML 4.00 na SEFAZ da UF do emitente: autorização, cancelamento e inutilização. Sem provedor no meio do SOAP.",
   },
 ] as const;
+
+export const LANDING_CAPABILITIES = [
+  {
+    kicker: "Certificado",
+    title: "A1 da empresa",
+    text: "O PFX fica na conta. Sem token de terceiro.",
+  },
+  {
+    kicker: "Pref. SP",
+    title: "Histórico no CCM",
+    text: "Importa o histórico de NFS-e que a Pref. SP já tem no CCM.",
+  },
+  {
+    kicker: "SEFAZ",
+    title: "Cancelar e inutilizar",
+    text: "NF-e 55: autorização, cancelamento e inutilização na SEFAZ.",
+  },
+] as const;
+
+export const LANDING_INTEGRATIONS = {
+  title: "Pref. SP e SEFAZ",
+  lede: "A conta fala com o webservice oficial. Sem app de terceiro no meio.",
+  items: [
+    {
+      name: "Prefeitura de São Paulo",
+      text: "NFS-e Paulistana (Nota do Milhão). RPS assinado, códigos oficiais, PDF no portal.",
+    },
+    {
+      name: "SEFAZ da UF",
+      text: "NF-e modelo 55, XML 4.00. Autorização, cancelamento e inutilização.",
+    },
+  ],
+} as const;
+
+export const LANDING_HOW = {
+  title: "Como você emite",
+  lede: "CNPJ, CCM e o A1. Depois o tomador. Depois a nota.",
+} as const;
 
 export const LANDING_STEPS = [
   {
@@ -42,6 +111,8 @@ export const LANDING_STEPS = [
     text: "NFS-e na Pref. SP agora — NF-e 55 quando a SEFAZ estiver no modo real",
   },
 ] as const;
+
+export const LANDING_FAQ_HEADING = "Perguntas de quem já emite";
 
 export const LANDING_FAQ = [
   {
@@ -64,6 +135,7 @@ export const LANDING_FAQ = [
 
 export const LANDING_CTA = {
   title: "Emitir a próxima NFS-e",
+  lede: "Cadastro com CNPJ e o A1 da empresa. A conta é grátis neste momento.",
 } as const;
 
 export const LANDING_RPS = {
