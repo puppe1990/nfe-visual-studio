@@ -6,6 +6,7 @@ export const codigoServicoNfse: BlogPost = {
   description:
     "O código liga a nota ao seu cadastro de ISS. Veja onde ele aparece, os erros que mais geram rejeição e como mapear os serviços da empresa.",
   publishedAt: "2026-10-14",
+  updatedAt: "2026-12-04",
   tag: "NFS-e",
   blocks: [
     {
@@ -41,6 +42,33 @@ export const codigoServicoNfse: BlogPost = {
       kind: "callout",
       title: "Rejeição de código não consome numeração",
       text: "Se a Prefeitura recusa o código, a nota nem é autorizada. Você corrige e reenvia sem queimar o número do RPS — o cuidado com a sequência vale para notas aceitas.",
+    },
+    {
+      kind: "heading",
+      text: "Código complementar municipal",
+    },
+    {
+      kind: "paragraph",
+      text: "Nos emissores o campo “código complementar municipal” (muitas vezes com asterisco de obrigatório) é o código de cinco dígitos da lista da Prefeitura de São Paulo. Não é o item da LC 116 (1.07, 14.01). Em São Paulo você manda 01880, 02690, 02879 — o desdobramento municipal, não o item federal.",
+    },
+    {
+      kind: "heading",
+      text: "Códigos que aparecem todo dia",
+    },
+    {
+      kind: "list",
+      items: [
+        "01880 — assistência técnica.",
+        "02690 — elaboração de programas de computadores (software).",
+        "02691 — elaboração de software, inclusive jogos; licenciamento ou cessão de uso.",
+        "02879 — assessoria e consultoria em informática.",
+        "02917 — suporte técnico em informática, inclusive instalação e configuração.",
+        "02933 — planejamento, confecção, manutenção e atualização de páginas eletrônicas.",
+      ],
+    },
+    {
+      kind: "paragraph",
+      text: "A lista completa está no Anexo da IN SF/SUREM 08/2011. Confira o código no CCM antes de copiar o da nota do vizinho.",
     },
     {
       kind: "heading",

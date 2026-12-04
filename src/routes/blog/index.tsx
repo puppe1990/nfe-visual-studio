@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { BlogCard } from "../../components/blog/BlogCard";
+import { JsonLd } from "../../components/blog/JsonLd";
 import { LandingFooter } from "../../components/landing/LandingFooter";
 import { LandingHeader } from "../../components/landing/LandingHeader";
 import { listBlogPosts } from "../../domain/blog";
+import { buildBlogIndexJsonLd } from "../../domain/blog-jsonld";
 import { absoluteUrl } from "../../domain/blog-sitemap";
 import { OG_IMAGE_URL, SITE_URL } from "../../lib/site";
 import { readVisitorSignedIn } from "../../lib/visitor-session";
@@ -52,6 +54,7 @@ function BlogIndexPage() {
 
   return (
     <div className="landing min-h-screen">
+      <JsonLd data={buildBlogIndexJsonLd(listBlogPosts(), SITE_URL)} />
       <div className="landing-grain" aria-hidden />
       <LandingHeader signedIn={signedIn} />
       <main className="relative z-10 mx-auto max-w-4xl px-5 py-14 sm:px-8">

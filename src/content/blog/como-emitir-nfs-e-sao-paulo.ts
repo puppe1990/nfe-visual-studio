@@ -6,6 +6,7 @@ export const comoEmitirNfseSaoPaulo: BlogPost = {
   description:
     "RPS, CCM, certificado A1 e webservice da Prefeitura: o caminho completo para emitir NFS-e paulistana direto do seu sistema.",
   publishedAt: "2026-09-02",
+  updatedAt: "2026-12-04",
   tag: "NFS-e",
   blocks: [
     {
@@ -47,6 +48,14 @@ export const comoEmitirNfseSaoPaulo: BlogPost = {
       kind: "callout",
       title: "Série e número não são detalhe",
       text: "RPS rejeitado por numeração fora de sequência é o erro mais comum de quem começa. Defina a série antes da primeira emissão e mantenha a sequência por série, nunca por dia.",
+    },
+    {
+      kind: "heading",
+      text: "Como emitir o RPS",
+    },
+    {
+      kind: "paragraph",
+      text: "Defina a série (A é o padrão de quem começa) e o próximo número. Preencha tomador, discriminação, código de serviço e valor. O sistema assina e envia. Se a Prefeitura recusar, o mesmo número pode ser reenviado. Se autorizar, o próximo RPS usa o número seguinte.",
     },
     {
       kind: "heading",

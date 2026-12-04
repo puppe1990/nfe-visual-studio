@@ -169,4 +169,16 @@ describe("listBlogPosts", () => {
       expect(post.blocks.length).toBeGreaterThan(3);
     }
   });
+
+  it("cobre o cluster paulistano de CCM, RPS e emissão na Prefeitura", () => {
+    const slugs = listBlogPosts().map((post) => post.slug);
+
+    expect(slugs).toEqual(
+      expect.arrayContaining([
+        "ccm-nfs-e-sao-paulo",
+        "como-emitir-rps-sao-paulo",
+        "emitir-nota-fiscal-prefeitura-sao-paulo",
+      ]),
+    );
+  });
 });
